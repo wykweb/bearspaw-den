@@ -47,11 +47,11 @@
   }
  ],
  "atlas": {
-  "filename": "bearspaw-runtime-atlas.c177447ba0b5.webp",
+  "filename": "bearspaw-runtime-atlas.e97b89fd8554.webp",
   "type": "image/webp",
   "width": 1024,
   "height": 1024,
-  "bytes": 274492,
+  "bytes": 276060,
   "sprites": {
    "clusterLarge": {
     "x": 4,
