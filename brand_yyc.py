@@ -124,6 +124,7 @@ FILE_REPLACEMENTS = {
          "        : members.length === 1 ? 0 : Math.min(clusterRadius * 0.82, 13 + Math.sqrt(index) * 10 + seed % 9);"),
     ],
     "scripts/krabs-lagoon.js": [
+        ("document.title = `Krabs Lagoon — ", "document.title = `Bearspaw Den Mesh — "),
         ("Waiting for the latest Beacon snapshot.", "Waiting for the latest YYC snapshot."),
         ('"Beacon snapshot", `Collected', '"YYC snapshot", `Collected'),
         ('"Empty Beacon snapshot"', '"Empty YYC snapshot"'),
