@@ -87,10 +87,17 @@ def fit_into(img, width, height):
     return slot
 
 
+def source(src, name):
+    """Source picture by name; .png or .webp both accepted."""
+    for path in (src / name, (src / name).with_suffix(".webp")):
+        if path.is_file():
+            return path
+    return src / name
+
+
 def build(src, upstream_art, out, log=print):
     manifest = json.loads((upstream_art / "runtime-manifest.generated.json").read_text())
-    missing = sorted({f for f in SPRITES.values() if not (src / f).is_file()} |
-                     ({"bg-lagoon.png"} if not (src / "bg-lagoon.png").is_file() else set()))
+    missing = sorted({f for f in [*SPRITES.values(), "bg-lagoon.png"] if not source(src, f).is_file()})
     if missing:
         raise SystemExit(f"Missing in {src}: {', '.join(missing)}")
     if out.exists():
@@ -98,7 +105,7 @@ def build(src, upstream_art, out, log=print):
     out.mkdir(parents=True)
 
     # Background: crop to 4:3 around the centre, then the three sizes in WebP and AVIF.
-    bg = Image.open(src / "bg-lagoon.png").convert("RGB")
+    bg = Image.open(source(src, "bg-lagoon.png")).convert("RGB")
     target = 4 / 3
     if bg.width / bg.height > target:
         w = round(bg.height * target)
@@ -122,7 +129,7 @@ def build(src, upstream_art, out, log=print):
     atlas = Image.open(upstream_art / atlas_meta["filename"]).convert("RGBA")
     for slot, file in SPRITES.items():
         s = atlas_meta["sprites"][slot]
-        img, cleared = clear_flat_background(Image.open(src / file))
+        img, cleared = clear_flat_background(Image.open(source(src, file)))
         if cleared:
             log(f"note: {file} had no transparency; its flat background was removed")
         box = (s["x"], s["y"], s["x"] + s["width"], s["y"] + s["height"])
